@@ -3,7 +3,14 @@
     "allow": [
       "Bash(npm -v)",
       "Bash(pnpm -v)",
-      "Bash(pnpm create *)"
+      "Bash(pnpm create *)",
+      "Bash(pnpm dlx *)",
+      "Bash(pnpm add *)",
+      "Bash(pnpm typecheck *)",
+      "Bash(pnpm why *)",
+      "Bash(pnpm view *)",
+      "Bash(pnpm install *)",
+      "Bash(pnpm build *)"
     ]
   }
 }
