@@ -31,7 +31,7 @@ src/
 │   ├── loading.tsx         # streaming loading state
 │   └── not-found.tsx       # 404
 ├── components/
-│   ├── icons/              # shared inline SVG icons (GitHub, Google, …)
+│   ├── icons/              # shared inline SVG brand icons — one file per icon, re-exported from index.ts
 │   ├── layout/             # Header, Sidebar, AuthGuard, DashboardShell, ThemeToggle
 │   ├── providers/          # Providers tree (Query, Theme, Tooltip, Toaster)
 │   ├── shared/             # ErrorBoundary etc.
@@ -58,7 +58,7 @@ src/
 4. **Forms always use `react-hook-form` + `zod` + the shadcn `<Form>` wrapper.** Schemas live next to their forms; types are inferred via `z.infer<typeof schema>`.
 5. **Throw early, errors as values.** Use `toast.error(...)` for user feedback; `console.log` only in dev (and prefer `console.error` in catch blocks).
 6. **One feature folder = one bounded slice.** Don't import another feature's internals — only its `index.ts` re-exports.
-7. **Brand icons are inline SVG in [`@/components/icons`](src/components/icons/index.tsx).** `lucide-react@1.x` doesn't ship `Github`/`Google` — use the shared module.
+7. **Brand icons live in [`@/components/icons`](src/components/icons/) — one file per icon, re-exported from `index.ts`.** UI icons (arrow, eye, settings, …) come from `lucide-react`. See [docs/boilerplate/recipes/icons.md](docs/boilerplate/recipes/icons.md).
 8. **Keep imports ordered**: `react/next` → external → `@/*` aliases → relative. Re-exports per folder via `index.ts`.
 9. **No comments narrating code.** Comments explain *why* (a non-obvious constraint), never *what*.
 

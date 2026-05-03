@@ -22,5 +22,6 @@ tags: [overview, boilerplate]
 | [recipes/add-page.md](recipes/add-page.md) | You're adding a route + view |
 | [recipes/auth-flow.md](recipes/auth-flow.md) | You're touching authentication |
 | [recipes/theming.md](recipes/theming.md) | You're customising design tokens or animations |
+| [recipes/icons.md](recipes/icons.md) | You're adding a brand icon or picking an icon library |
 | [reference/env-vars.md](reference/env-vars.md) | You need to know what an env var does |
 | [reference/ui-tokens.md](reference/ui-tokens.md) | You need to know what's in `globals.css` |

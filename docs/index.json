@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-05-03T10:21:06.940Z",
+  "generatedAt": "2026-05-03T10:29:33.932Z",
   "repoRelativeRoot": ".",
-  "count": 17,
+  "count": 18,
   "entries": [
     {
       "id": "AGENTS",
@@ -205,6 +205,31 @@
         "Common pitfalls"
       ],
       "summary": "```text cookie present? browser ───────────► middleware.ts (edge) │ NO → redirect /login?next=… │ YES → continue ▼ RSC route renders │ ▼ client hydrates │ TanStack Query ▼ GET /auth/me ──► apiClient (axios, withCredentials) │ 401? │ └─► /auth/refresh (deduped) │ ok? retry original │ fail? redirect /login ▼ user data → useAuth() hook ```"
+    },
+    {
+      "id": "docs:boilerplate:recipes:icons",
+      "path": "docs/boilerplate/recipes/icons.md",
+      "title": "Icons",
+      "description": "When to use lucide-react vs custom inline SVG vs an icon library, and how to add a new icon.",
+      "tags": [
+        "recipe",
+        "icons",
+        "ui",
+        "svg"
+      ],
+      "scope": "boilerplate",
+      "category": "recipe",
+      "headings": [
+        "TL;DR",
+        "Why a dedicated icons folder",
+        "Layout",
+        "Add a new brand icon",
+        "Conventions",
+        "Don'ts",
+        "Scaling up — adding `simple-icons`",
+        "Other libraries (for reference)"
+      ],
+      "summary": "| Need | Use | | --- | --- | | UI icon (arrow, check, eye, settings, …) | `lucide-react` (already installed) | | Brand mark (GitHub, Google, X, Discord, Apple, …) | Add a file in [`src/components/icons/`](../../../src/components/icons/) | | 15+ brand marks at once | Install `simple-icons` (see \"Scaling up\") |"
     },
     {
       "id": "docs:boilerplate:recipes:theming",

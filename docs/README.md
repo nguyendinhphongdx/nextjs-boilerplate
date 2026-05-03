@@ -26,6 +26,7 @@ When you spin up a new project from this template, only the `docs/project/` file
 | [boilerplate/recipes/add-page.md](boilerplate/recipes/add-page.md) | Step-by-step: add a route + view |
 | [boilerplate/recipes/auth-flow.md](boilerplate/recipes/auth-flow.md) | Cookies + middleware + refresh-token interceptor |
 | [boilerplate/recipes/theming.md](boilerplate/recipes/theming.md) | Design tokens, dark mode, animations |
+| [boilerplate/recipes/icons.md](boilerplate/recipes/icons.md) | Adding brand icons + library options |
 | [boilerplate/reference/env-vars.md](boilerplate/reference/env-vars.md) | Every env var the app reads |
 | [boilerplate/reference/ui-tokens.md](boilerplate/reference/ui-tokens.md) | Animation utilities + scrollbar + design tokens |
 

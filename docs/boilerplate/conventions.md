@@ -104,7 +104,14 @@ See `LoginForm.tsx` and `RegisterForm.tsx` for the canonical pattern.
 
 ## Brand icons
 
-`lucide-react@1.x` doesn't ship `Github` / `Google`. Use [@/components/icons](../../src/components/icons/index.tsx) — inline SVGs that pick up `text-*` colors via `currentColor`. Add new brand marks there, not inline-per-component.
+`lucide-react@1.x` doesn't ship `Github` / `Google`. Use [@/components/icons](../../src/components/icons/) — **one file per icon**, re-exported through `index.ts`. Each file:
+
+- Exports a single component named `<Name>Icon`
+- Accepts `IconProps` (`{ className, title }`)
+- Uses `currentColor` so `text-*` utilities work
+- Sets `aria-hidden` unless `title` is provided
+
+Walkthrough + alternatives (simple-icons, iconify) → [recipes/icons.md](recipes/icons.md).
 
 ## Logging
 
