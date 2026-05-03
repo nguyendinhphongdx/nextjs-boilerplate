@@ -42,3 +42,18 @@ export interface ResetPasswordInput {
 export interface VerifyEmailConfirmInput {
   code: string;
 }
+
+/** Channel-agnostic OTP — backend chooses email or SMS based on user setup. */
+export interface VerifyOtpInput {
+  code: string;
+}
+
+export interface ChangePasswordInput {
+  current_password: string;
+  new_password: string;
+}
+
+export interface UpdateProfileInput {
+  full_name?: string;
+  avatar_url?: Nullable<string>;
+}

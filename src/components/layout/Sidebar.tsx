@@ -2,7 +2,6 @@
 
 import {
   Home,
-  Library,
   Settings,
   Sparkles,
   type LucideIcon,
@@ -26,7 +25,6 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { href: "/home", label: "Home", icon: Home },
-  { href: "/library", label: "Library", icon: Library },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 

@@ -2,13 +2,17 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
+import { resetSession } from "@/lib/api/client";
 import { authService } from "../services/authService";
 import type {
+  ChangePasswordInput,
   ForgotPasswordInput,
   LoginInput,
   RegisterInput,
   ResetPasswordInput,
+  UpdateProfileInput,
   VerifyEmailConfirmInput,
+  VerifyOtpInput,
 } from "../types";
 
 export const authKeys = {
@@ -65,6 +69,8 @@ export function useLogout() {
     mutationFn: () => authService.logout(),
     onSuccess: () => {
       queryClient.clear();
+      // Re-arm the api client's refresh state so the next session can use it.
+      resetSession();
       router.push("/login");
     },
   });
@@ -95,4 +101,36 @@ export function useVerifyEmailConfirm() {
 
 export function useResendVerification() {
   return useMutation({ mutationFn: () => authService.verifyEmailResend() });
+}
+
+export function useVerifyOtp() {
+  const queryClient = useQueryClient();
+  const router = useRouter();
+  return useMutation({
+    mutationFn: (data: VerifyOtpInput) => authService.verifyOtp(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: authKeys.me });
+      router.push("/home");
+    },
+  });
+}
+
+export function useResendOtp() {
+  return useMutation({ mutationFn: () => authService.resendOtp() });
+}
+
+export function useChangePassword() {
+  return useMutation({
+    mutationFn: (data: ChangePasswordInput) => authService.changePassword(data),
+  });
+}
+
+export function useUpdateProfile() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: UpdateProfileInput) => authService.updateProfile(data),
+    onSuccess: (user) => {
+      queryClient.setQueryData(authKeys.me, user);
+    },
+  });
 }

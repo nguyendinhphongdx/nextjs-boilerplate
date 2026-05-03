@@ -18,6 +18,14 @@ interface AuthLayoutProps {
   children: ReactNode;
 }
 
+/**
+ * Shared layout for `/login`, `/register`, `/forgot-password`, etc.
+ *
+ * Behavior: if a verified user lands on any auth page, bounce them to /home.
+ * Unverified users are sent to /verify-email/pending (unless that's where
+ * they already are). The actual redirect is server-gated by middleware.ts;
+ * this client effect is the secondary safety net + provides snappier UX.
+ */
 export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
   const { user, isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
@@ -34,21 +42,24 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
 
   return (
     <div className="relative flex min-h-screen">
-      <div className="absolute right-4 top-4 z-10">
+      <div className="absolute right-4 top-4 z-20">
         <ThemeToggle />
       </div>
 
+      {/* Left: branding panel — desktop only */}
       <div className="hidden lg:block lg:w-1/2">
         <div className="sticky top-0 h-screen">
           <BrandPanel />
         </div>
       </div>
 
+      {/* Right: form column */}
       <div className="flex flex-1 flex-col justify-center px-6 py-12 lg:px-16">
         <div className="mx-auto w-full max-w-[400px]">
+          {/* Mobile-only logo (BrandPanel is hidden on mobile) */}
           <Link
             href="/"
-            className="lg:hidden mb-10 flex items-center gap-2.5"
+            className="animate-fade-up mb-10 flex items-center gap-2.5 lg:hidden"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <Sparkles className="h-4 w-4" />
@@ -58,14 +69,22 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
             </span>
           </Link>
 
-          <div className="mb-8">
+          <div
+            className="animate-fade-up mb-8"
+            style={{ animationDelay: "100ms" }}
+          >
             <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
             {subtitle && (
               <p className="mt-2 text-sm text-muted-foreground">{subtitle}</p>
             )}
           </div>
 
-          <div>{children}</div>
+          <div
+            className="animate-fade-up"
+            style={{ animationDelay: "200ms" }}
+          >
+            {children}
+          </div>
         </div>
       </div>
     </div>

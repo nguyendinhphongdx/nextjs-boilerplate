@@ -1,13 +1,16 @@
 import { apiClient } from "@/lib/api/client";
 import type {
   AuthResponse,
+  ChangePasswordInput,
   ForgotPasswordInput,
   LoginInput,
   OAuthProvider,
   RegisterInput,
   ResetPasswordInput,
+  UpdateProfileInput,
   User,
   VerifyEmailConfirmInput,
+  VerifyOtpInput,
 } from "../types";
 
 export const authService = {
@@ -52,6 +55,30 @@ export const authService = {
   verifyEmailResend: async (): Promise<{ sent: true }> => {
     await apiClient.post("/auth/verify-email/resend");
     return { sent: true };
+  },
+
+  /**
+   * OTP verification — channel-agnostic (email or SMS). The BE decides which
+   * channel was used at request time; the FE just hands over the code.
+   */
+  verifyOtp: async (data: VerifyOtpInput): Promise<{ verified: true }> => {
+    await apiClient.post("/auth/verify-otp", data);
+    return { verified: true };
+  },
+
+  resendOtp: async (): Promise<{ sent: true }> => {
+    await apiClient.post("/auth/verify-otp/resend");
+    return { sent: true };
+  },
+
+  changePassword: async (data: ChangePasswordInput): Promise<{ ok: true }> => {
+    await apiClient.post("/auth/change-password", data);
+    return { ok: true };
+  },
+
+  updateProfile: async (data: UpdateProfileInput): Promise<User> => {
+    const res = await apiClient.patch<User>("/auth/me", data);
+    return res.data;
   },
 };
 

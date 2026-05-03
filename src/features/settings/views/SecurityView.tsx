@@ -23,6 +23,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { useChangePassword } from "@/features/auth";
 
 const schema = z
   .object({
@@ -38,6 +39,8 @@ const schema = z
 type FormValues = z.infer<typeof schema>;
 
 export function SecurityView() {
+  const changePassword = useChangePassword();
+
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -47,9 +50,22 @@ export function SecurityView() {
     },
   });
 
-  const onSubmit = () => {
-    toast.success("Password updated");
-    form.reset();
+  const onSubmit = async (values: FormValues) => {
+    try {
+      await changePassword.mutateAsync({
+        current_password: values.current_password,
+        new_password: values.new_password,
+      });
+      toast.success("Password updated");
+      form.reset();
+    } catch (err) {
+      toast.error("Couldn't update password", {
+        description:
+          err instanceof Error
+            ? err.message
+            : "Check your current password and try again.",
+      });
+    }
   };
 
   return (
@@ -118,9 +134,9 @@ export function SecurityView() {
             <Button
               type="submit"
               className="gap-2"
-              disabled={form.formState.isSubmitting}
+              disabled={changePassword.isPending}
             >
-              {form.formState.isSubmitting && (
+              {changePassword.isPending && (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               )}
               Update password
